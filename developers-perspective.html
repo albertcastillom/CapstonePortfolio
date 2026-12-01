@@ -184,17 +184,20 @@
               <div class="implementation-copy">
                 <p class="artifact-label">Back end</p>
                 <h3>Supabase, Security, and Realtime</h3>
-                <p class="prompt-copy"><strong>Narrative:</strong>
+                <p class="prompt-copy review-changes-red"><strong>Narrative:</strong>
                   Supabase provides the backend services for the app, including user authentication, database storage, and Realtime updates.
-                  I used Supabase authentication to manage user accounts and login sessions, and I created the PostgreSQL schema shown in Figure 6 to store user profiles, friendships, and focus requests.
+                  I used Supabase authentication to manage user accounts and login sessions, and I created the PostgreSQL schema shown in Figure 6 to store user profiles,
+                   friendships, and focus requests, focus sessions, and focus request goals.
                   I implemented Row Level Security policies to ensure that users could access only their own data and that friends could see only the information they were authorized to view.
                   I also used Supabase’s Realtime feature to receive focus-request status changes as they happened.
                   This allowed the app to update the interface immediately when a friend approved or denied a request and to initiate the app block after approval.
+                  A focus session table was added later to keep track of local focus sessions for the leaderboard functionality. This table includes both the local focus sessions and requested 
+                  focus sessions that were completed normally. Lastly the focus goals table was added to keep track of a users goals seperatly and so that it is easier to allow a requestee access only when a focus request is pending. 
                 </p>
               </div>
               <figure id="figure-6" class="artifact-figure implementation-artifact implementation-artifact-wide">
                 <img src="assets/DatabaseSchema.png" alt="Supabase database schema connecting profiles to friendships and focus requests">
-                <figcaption>Figure 6: Supabase schema connecting user profiles, friendships, and focus requests.</figcaption>
+                <figcaption>Figure 6: Supabase schema connecting user profiles, friendships, and focus requests, focus sessions, focus goals.</figcaption>
               </figure>
             </article>
           </div>
@@ -204,48 +207,40 @@
           <div class="section-intro">
             <p class="eyebrow">05 · Reliability</p>
             <h2>Testing, Challenges, and Applied Learning</h2>
-            <p>
-              As of Quarter 1 my testing and debugging process is still in progress.
+            <p class="review-changes-red">
+              As my capstone hours wrap up testing and debugging is still in progress.
               I have been testing the app on a simulator and on a physical device, and I have been using the Xcode debugger to identify and fix issues.
               I have gotten feedback from stakeholders and peers, and I have been using that feedback to improve the app’s functionality and user experience.
-              The feedback has been limited because for Quarter 1 the app is not yet fully functional. The focus session feature has just recently been implemented.
+              The feedback was limited for quarter one becuase the app was not fully functional. In quarter two the testing has involved stakeholders, my own user testing, and experimenting with AI tools
+              to find edge cases and holes in the implementation, later going back to fix these issues. 
             </p>
           </div>
-          <!--
-          <div class="artifact-grid two-up">
-            <article class="artifact-card artifact-placeholder">
-              <p class="artifact-label">Artifact to add</p>
-              <h3>Test Evidence</h3>
-              <p>Add a test plan, test matrix, device result, permission test, Supabase security check, or documented bug.</p>
-            </article>
-            <article class="artifact-card artifact-placeholder">
-              <p class="artifact-label">Artifact to add</p>
-              <h3>Iteration or Feedback</h3>
-              <p>Add code-review feedback, stakeholder feedback, a status-report excerpt, or a before-and-after implementation.</p>
-            </article>
-          </div>
-          <aside class="draft-note">
-            <strong>Turn evidence into a story</strong>
-            <p>Name the expected behavior, what actually happened, how you investigated it, what changed, and how you knew the change worked. End by stating what the experience taught you as a developer.</p>
-          </aside>
-          --->
         </section>
 
         <section id="next-steps" class="developer-section">
           <div class="section-intro">
             <p class="eyebrow">06 · Conclusion</p>
             <h2>Next Steps</h2>
-            <p>
-              At the end of Quarter 1, my app has a functioning authorization flow and the ability to send a focus-session request. When a friend accepts the request, the app automatically blocks the user’s selected apps. It also supports a local focus session that does not require an accountability partner.
+            <p class="review-changes-red">
+              At the end of quarter one, the app had a functioning authorization flow and the ability to send a focus-session request. 
+              When a friend accepts the request, the app automatically blocks the user’s selected apps. 
+              It also supports a local focus session that does not require an accountability partner.
+
+              For quarter 2, the apps main features are fully implemented and tested. The auth flow now include validation on the client and server side,
+               more robust error handling, supabase authenitcation state handling, accessibility, and forgotten credential handling. 
+               Commit also has a more robust friends implementation that includes a share link and error handling. The leaderboard is also up and working with an option to opt-in or out
+               of the global leaderboard. 
+
+               To fully publish there is more work to be done and I plan to finish it in the next couple months.
             </p>
             <h3>Planned next steps</h3>
-            <ul class="next-steps-list">
-              <li>Implement the leaderboard.</li>
-              <li>Polish the interface and existing features.</li>
-              <li>Add a Pomodoro timer.</li>
+            <ul class="next-steps-list review-changes-red">
+              <li>Pomodoro Timer</li>
+              <li>Add early termination of focus sessions</li>
+              <li>Push Notifications</li>
               <li>Attach to-do lists to focus requests.</li>
-              <li>Add notifications.</li>
-              <li>Design a logo and choose a final app name.</li>
+              <li>Privacy Policy and Terms of Service</li>
+              <li>Commit Email</li>
               <li>Prepare the app for App Store submission.</li>
             </ul>
           </div>

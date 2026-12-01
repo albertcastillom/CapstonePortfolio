@@ -69,6 +69,17 @@ p { margin-top: 0; }
 .prose > section + section { margin-top: 4rem; padding-top: 4rem; border-top: 1px solid var(--line); }
 .prose p, .prose li { color: var(--muted); font-size: 1.05rem; }
 .prose blockquote { margin: 2rem 0 0; padding: 1.5rem 1.75rem; color: var(--ink); background: #e8e8e8; border-left: 5px solid var(--accent); font-size: 1.3rem; font-weight: 650; }
+.showcase-kicker { margin-bottom: 0.45rem; color: var(--accent) !important; font-size: 0.78rem !important; font-weight: 850; letter-spacing: 0.13em; text-transform: uppercase; }
+.app-showcase-section > p:not(.showcase-kicker) { max-width: 65ch; }
+.app-screenshot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.app-screenshot-card { min-width: 0; margin: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; box-shadow: var(--shadow); }
+.phone-frame { overflow: hidden; padding: 0.35rem; background: var(--brand-ink); border: 1px solid #3d3d39; border-radius: 1.45rem; }
+.phone-frame img { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+.app-screenshot-card figcaption { display: grid; gap: 0.35rem; padding: 1rem 0.25rem 0.2rem; line-height: 1.45; }
+.app-screenshot-card figcaption strong { color: var(--brand-ink); font-size: 1rem; }
+.app-screenshot-card figcaption span { color: var(--muted); font-size: 0.88rem; }
+/* Temporary instructor review styling: remove this rule and the review-changes-red classes when review is complete. */
+.review-changes-red, .review-changes-red * { color: #c62828 !important; }
 .placeholder { aspect-ratio: 16 / 9; display: grid; place-items: center; margin-top: 2rem; padding: 2rem; color: var(--muted); background: repeating-linear-gradient(135deg, #fff, #fff 12px, #eeeeee 12px, #eeeeee 24px); border: 2px dashed #999999; border-radius: 0.4rem; text-align: center; }
 .placeholder span { padding: 0.5rem 0.75rem; background: var(--surface); }
 .timeline { margin: 2rem 0 0; padding-left: 1.5rem; border-left: 3px solid var(--highlight); list-style: none; }
@@ -141,9 +152,11 @@ p { margin-top: 0; }
   .toc-card { position: static; }
   .toc-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .page-content { max-width: none; }
+  .app-screenshot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .toc-links, .card-grid, .artifact-grid, .decision-grid, .tech-list, .figure-gallery, .next-steps-list { grid-template-columns: 1fr; }
+  .toc-links, .card-grid, .artifact-grid, .decision-grid, .tech-list, .figure-gallery, .next-steps-list, .app-screenshot-grid { grid-template-columns: 1fr; }
+  .app-screenshot-grid { max-width: 22rem; margin-inline: auto; }
   .figure-gallery .wide-figure { grid-column: auto; }
   .footer-content { flex-direction: column; }
 }
